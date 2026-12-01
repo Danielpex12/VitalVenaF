@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="barra" class="navbar bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand logo" th:href="@{/dashboard}">Vital<span>Vena</span></a>
+    <div class="d-flex gap-2">
+      <a th:href="@{/enfermeria/citas}" class="btn btn-outline-secondary btn-sm">Citas del día</a>
+      <a th:href="@{/enfermeria/inventario}" class="btn btn-outline-secondary btn-sm">Insumos</a>
+      <a th:href="@{/dashboard}" class="btn btn-outline-secondary btn-sm">Panel</a>
+      <form th:action="@{/logout}" method="post" class="m-0">
+        <button type="submit" class="btn btn-outline-secondary btn-sm">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+</nav>
+</body>
+</html>
+

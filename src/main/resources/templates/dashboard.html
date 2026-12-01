@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel | VitalVena</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/vitalvena.css}">
+</head>
+<body class="bg-vv-light">
+
+<nav class="navbar bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand logo" th:href="@{/}">Vital<span>Vena</span></a>
+    <div class="d-flex align-items-center gap-3">
+      <span class="text-muted d-none d-md-inline" th:text="${nombre} + ' · ' + ${rolEtiqueta}">Nombre</span>
+      <form th:action="@{/logout}" method="post" class="m-0">
+        <button type="submit" class="btn btn-outline-secondary btn-sm">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5">
+  <h2 class="titulo">Bienvenido, <span th:text="${nombre}">Usuario</span></h2>
+  <p class="subtitulo">Estas son las opciones disponibles para tu rol.</p>
+
+  <div class="row g-4 mt-1">
+
+    <th:block th:if="${rol == 'ADMINISTRADOR'}">
+		<div class="col-md-6 col-lg-3"><div class="card card-vv h-100"><div class="card-body">
+		<h5>Usuarios y roles</h5><p>Crear y administrar usuarios.</p>
+		<a th:href="@{/admin/usuarios}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Servicios y precios</h5><p>Catálogo de servicios de la clínica.</p>
+        <a th:href="@{/admin/servicios}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Reportes</h5><p>Ingresos y ocupación de citas.</p>
+        <a th:href="@{/admin/reportes}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Auditoría</h5><p>Registro de cambios en historiales.</p>
+        <a th:href="@{/admin/auditoria}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+    </th:block>
+
+        <th:block th:if="${rol == 'MEDICO'}">
+      <div class="col-md-6 col-lg-3"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Mi agenda</h5><p>Citas del día y estado de cada paciente.</p>
+        <a th:href="@{/medico/agenda}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Mis pacientes</h5><p>Pacientes con citas propias.</p>
+        <a th:href="@{/medico/pacientes}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Historias clínicas</h5><p>Consultar y registrar el historial.</p>
+        <a th:href="@{/medico/agenda}" class="btn btn-vv btn-sm">Abrir desde la agenda</a></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Diagnóstico y tratamientos</h5><p>Escala CEAP y sesiones de tratamiento.</p>
+        <a th:href="@{/medico/agenda}" class="btn btn-vv btn-sm">Abrir desde la agenda</a></div></div></div>
+    </th:block>
+
+	<th:block th:if="${rol == 'RECEPCIONISTA'}">
+	  <div class="col-md-6"><div class="card card-vv h-100"><div class="card-body">
+	    <h5>Pacientes</h5><p>Registrar pacientes nuevos.</p>
+	    <a th:href="@{/recepcion/pacientes}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+	  <div class="col-md-6"><div class="card card-vv h-100"><div class="card-body">
+	    <h5>Citas</h5><p>Agendar citas en bloques de tiempo libres.</p>
+	    <a th:href="@{/recepcion/citas}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+	</th:block>
+
+    <th:block th:if="${rol == 'AUXILIAR_ENFERMERIA'}">
+      <div class="col-md-6"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Triaje y preparación</h5><p>Registrar peso y tensión antes de la consulta.</p>
+        <a th:href="@{/enfermeria/citas}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+      <div class="col-md-6"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Inventario de insumos</h5><p>Consumo y alertas de stock mínimo.</p>
+        <a th:href="@{/enfermeria/inventario}" class="btn btn-vv btn-sm">Abrir</a>
+        <span th:if="${alertasInsumos == 1}" class="badge text-bg-warning ms-2"
+              th:text="${alertasInsumos} + ' insumo con stock bajo'">1 insumo con stock bajo</span>
+        <span th:unless="${alertasInsumos == 1}" class="badge text-bg-secondary ms-2"
+              th:text="${alertasInsumos} + ' insumos con stock bajo'">0 insumos con stock bajo</span></div></div></div>
+    </th:block>
+
+    <th:block th:if="${rol == 'PACIENTE'}">
+      <div class="col-md-6"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Mis citas</h5><p>Consulta tus próximas citas.</p>
+        <a th:href="@{/paciente/citas}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+      <div class="col-md-6"><div class="card card-vv h-100"><div class="card-body">
+        <h5>Mis documentos</h5><p>Consulta tus diagnósticos y descarga documentos.</p>
+        <a th:href="@{/paciente/documentos}" class="btn btn-vv btn-sm">Abrir</a></div></div></div>
+    </th:block>
+
+  </div>
+</div>
+</body>
+</html>

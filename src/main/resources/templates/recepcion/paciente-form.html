@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuevo paciente | VitalVena</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/vitalvena.css}">
+</head>
+<body class="bg-vv-light">
+<div th:replace="~{recepcion/fragmentos :: barra}"></div>
+
+<div class="container py-5" style="max-width:560px;">
+  <h2 class="titulo">Nuevo paciente</h2>
+
+  <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+  <div class="card card-vv p-4">
+    <form th:action="@{/recepcion/pacientes/guardar}" method="post">
+      <div class="mb-3">
+        <label class="form-label" for="tipoDocumento">Tipo de documento</label>
+        <select class="form-select" id="tipoDocumento" name="tipoDocumento" required>
+          <option value="" th:selected="${tipoDocumento == null || tipoDocumento == ''}" disabled>Seleccione</option>
+          <option value="CC" th:selected="${tipoDocumento == 'CC'}">Cédula de ciudadanía</option>
+          <option value="TI" th:selected="${tipoDocumento == 'TI'}">Tarjeta de identidad</option>
+          <option value="CE" th:selected="${tipoDocumento == 'CE'}">Cédula de extranjería</option>
+          <option value="PA" th:selected="${tipoDocumento == 'PA'}">Pasaporte</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="nombres">Nombres</label>
+        <input type="text" class="form-control" id="nombres" name="nombres" th:value="${nombres}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="apellidos">Apellidos</label>
+        <input type="text" class="form-control" id="apellidos" name="apellidos" th:value="${apellidos}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="documento">Número de documento</label>
+        <input type="text" class="form-control" id="documento" name="documento" th:value="${documento}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="fechaNacimiento">Fecha de nacimiento</label>
+        <input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento"
+               th:value="${fechaNacimiento}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="telefono">Teléfono</label>
+        <input type="text" class="form-control" id="telefono" name="telefono" th:value="${telefono}" required>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="email">Correo (opcional)</label>
+        <input type="email" class="form-control" id="email" name="email" th:value="${email}">
+      </div>
+      <button type="submit" class="btn btn-vv w-100">Registrar paciente</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

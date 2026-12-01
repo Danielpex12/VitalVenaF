@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VitalVena | Clínica de Flebología</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/vitalvena.css}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="barra" class="navbar navbar-expand-lg fixed-top nav-vv">
+  <div class="container">
+    <a class="navbar-brand logo" href="#inicio">Vital<span>Vena</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#autoevaluacion">Autoevaluación</a></li>
+        <li class="nav-item"><a class="nav-link" href="#plataforma">Plataforma</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <li class="nav-item"><a class="btn btn-vv ms-lg-2" th:href="@{/login}">Ingresar</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="inicio" class="hero">
+  <div class="container">
+    <div class="row align-items-center hero-fila">
+      <div class="col-lg-7 reveal">
+        <span class="chip"><i class="bi bi-heart-pulse me-1"></i> Flebología · Tratamiento de várices</span>
+        <h1 class="hero-titulo">Tus venas, en manos <em>especialistas</em></h1>
+        <p class="lead hero-texto">Diagnóstico, tratamiento y seguimiento de várices con un expediente vascular seguro, inalterable y auditable.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#autoevaluacion" class="btn btn-cta btn-lg">Haz tu autoevaluación</a>
+          <a href="#servicios" class="btn btn-ghost btn-lg">Ver servicios</a>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center d-none d-lg-block reveal d2">
+        <svg class="vena-ilustracion" viewBox="0 0 400 520" aria-hidden="true">
+          <defs>
+            <linearGradient id="gv" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7ff3e3"/>
+              <stop offset="1" stop-color="#ff8fab"/>
+            </linearGradient>
+          </defs>
+          <path id="v1" d="M200 20 C120 100 280 170 190 260 S120 400 215 500" fill="none" stroke="url(#gv)" stroke-width="14" stroke-linecap="round"/>
+          <path id="v2" d="M190 260 C260 280 320 340 350 440" fill="none" stroke="url(#gv)" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+          <path d="M170 120 C110 140 70 200 60 290" fill="none" stroke="url(#gv)" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+          <path d="M152 370 C100 385 80 440 92 505" fill="none" stroke="url(#gv)" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+          <circle r="6.5" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" begin="0s"><mpath href="#v1"/></animateMotion></circle>
+          <circle r="5" fill="#fff" opacity=".9"><animateMotion dur="7s" repeatCount="indefinite" begin="-2.4s"><mpath href="#v1"/></animateMotion></circle>
+          <circle r="6" fill="#fff" opacity=".9"><animateMotion dur="7s" repeatCount="indefinite" begin="-4.8s"><mpath href="#v1"/></animateMotion></circle>
+          <circle r="5" fill="#fff" opacity=".9"><animateMotion dur="5s" repeatCount="indefinite" begin="-1s"><mpath href="#v2"/></animateMotion></circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <svg class="ola" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C240,100 480,0 720,40 C960,80 1200,10 1440,50 L1440,90 L0,90 Z" fill="#ffffff"/>
+  </svg>
+</header>
+
+<!-- TODO CONECTADO -->
+<section class="seccion">
+  <div class="container">
+    <h2 class="titulo titulo-linea text-center reveal">Todo tu cuidado, conectado</h2>
+    <p class="subtitulo text-center mx-auto reveal">Antes, la agenda, la historia clínica y la privacidad de los datos vivían por separado. En VitalVena están en un solo sistema.</p>
+    <div class="row g-4 mt-3">
+      <div class="col-md-4 reveal">
+        <div class="servicio"><div class="icono"><i class="bi bi-calendar-check"></i></div>
+          <h5>Agenda ordenada</h5><p>Citas en bloques de tiempo libres, sin cruces entre pacientes ni médicos.</p></div>
+      </div>
+      <div class="col-md-4 reveal d1">
+        <div class="servicio"><div class="icono"><i class="bi bi-journal-medical"></i></div>
+          <h5>Historia clínica vascular</h5><p>Diagnósticos con escala CEAP, triaje y evolución de cada tratamiento.</p></div>
+      </div>
+      <div class="col-md-4 reveal d2">
+        <div class="servicio"><div class="icono"><i class="bi bi-shield-lock"></i></div>
+          <h5>Privacidad por rol</h5><p>Cada persona del equipo ve solo lo que su función necesita.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="seccion bg-vv-light">
+  <div class="container">
+    <h2 class="titulo titulo-linea text-center reveal">Servicios de la clínica</h2>
+    <div class="row g-4 mt-3">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="servicio"><div class="icono"><i class="bi bi-activity"></i></div>
+          <h5>Valoración vascular</h5><p>Evaluación clínica y Eco-Doppler venoso para un diagnóstico preciso.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal d1">
+        <div class="servicio"><div class="icono"><i class="bi bi-droplet-half"></i></div>
+          <h5>Escleroterapia</h5><p>Tratamiento de várices pequeñas y arañas vasculares.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal d2">
+        <div class="servicio"><div class="icono"><i class="bi bi-heart-pulse"></i></div>
+          <h5>Tratamientos vasculares</h5><p>Sesiones planificadas con seguimiento de tu evolución.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal d3">
+        <div class="servicio"><div class="icono"><i class="bi bi-clipboard-pulse"></i></div>
+          <h5>Control post-operatorio</h5><p>Recomendaciones y documentos descargables para tu recuperación.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOEVALUACIÓN -->
+<section id="autoevaluacion" class="seccion-oscura">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal">
+        <h2 class="titulo-claro">¿Cómo están tus piernas hoy?</h2>
+        <p class="mb-4 texto-suave">Marca lo que sientes. Es una guía rápida de orientación, no un diagnóstico.</p>
+        <div id="sintomas" class="d-grid gap-2">
+          <label class="sintoma"><input type="checkbox"><span>Pesadez o cansancio en las piernas</span></label>
+          <label class="sintoma"><input type="checkbox"><span>Hinchazón de tobillos al final del día</span></label>
+          <label class="sintoma"><input type="checkbox"><span>Calambres durante la noche</span></label>
+          <label class="sintoma"><input type="checkbox"><span>Venas visibles, azuladas o abultadas</span></label>
+          <label class="sintoma"><input type="checkbox"><span>Picazón o cambios de color en la piel</span></label>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal d2">
+        <div class="resultado">
+          <div class="medidor"><div id="barra-nivel"></div></div>
+          <h3 id="res-titulo">Selecciona tus síntomas</h3>
+          <p id="res-texto">Marca lo que sientes y aquí verás una orientación.</p>
+          <a href="#contacto" class="btn btn-cta">Agendar valoración</a>
+          <p class="aviso-leve mt-4 mb-0">Esta herramienta no reemplaza la consulta médica. Si tienes dolor intenso, hinchazón repentina de una sola pierna, enrojecimiento o falta de aire, acude a urgencias.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMA / ROLES -->
+<section id="plataforma" class="seccion">
+  <div class="container">
+    <h2 class="titulo titulo-linea text-center reveal">Cada persona ve solo lo que necesita</h2>
+    <p class="subtitulo text-center mx-auto reveal">VitalVena tiene cinco roles. Toca uno para ver qué puede hacer.</p>
+    <div class="row g-4 mt-3 reveal">
+      <div class="col-lg-4">
+        <div class="nav flex-column nav-pills roles-pills" role="tablist">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#r-admin" type="button"><i class="bi bi-gear me-2"></i>Administrador</button>
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#r-medico" type="button"><i class="bi bi-person-heart me-2"></i>Médico especialista</button>
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#r-recep" type="button"><i class="bi bi-person-lines-fill me-2"></i>Recepcionista</button>
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#r-enf" type="button"><i class="bi bi-bandaid me-2"></i>Auxiliar de enfermería</button>
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#r-pac" type="button"><i class="bi bi-person me-2"></i>Paciente</button>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="tab-content panel-rol">
+          <div class="tab-pane fade show active" id="r-admin">
+            <h4>Administrador / Gerente</h4>
+            <ul><li>Gestiona usuarios y roles</li><li>Configura servicios y precios</li><li>Consulta reportes financieros y de auditoría</li></ul>
+          </div>
+          <div class="tab-pane fade" id="r-medico">
+            <h4>Médico especialista</h4>
+            <ul><li>Ve su agenda del día</li><li>Lee y escribe historias clínicas</li><li>Registra diagnósticos y evolución de tratamientos</li></ul>
+          </div>
+          <div class="tab-pane fade" id="r-recep">
+            <h4>Recepcionista</h4>
+            <ul><li>Registra pacientes nuevos</li><li>Agenda, reprograma y cancela citas</li><li>No tiene acceso al historial médico</li></ul>
+          </div>
+          <div class="tab-pane fade" id="r-enf">
+            <h4>Auxiliar de enfermería</h4>
+            <ul><li>Registra el triaje básico (peso, tensión)</li><li>Gestiona el inventario de insumos</li><li>Documenta la preparación del consultorio</li></ul>
+          </div>
+          <div class="tab-pane fade" id="r-pac">
+            <h4>Paciente</h4>
+            <ul><li>Ve sus próximas citas</li><li>Revisa su historial</li><li>Descarga documentos post-operatorios</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="seccion bg-vv-light">
+  <div class="container">
+    <h2 class="titulo titulo-linea text-center reveal">Así funciona</h2>
+    <div class="row g-4 mt-4 text-center proceso">
+      <div class="col-md-4 reveal"><div class="paso">1</div><h5>Agenda tu cita</h5><p>La recepción reserva un bloque disponible con tu especialista.</p></div>
+      <div class="col-md-4 reveal d1"><div class="paso">2</div><h5>Valoración y diagnóstico</h5><p>Triaje, consulta y diagnóstico quedan en tu historia clínica.</p></div>
+      <div class="col-md-4 reveal d2"><div class="paso">3</div><h5>Tratamiento y seguimiento</h5><p>Cada sesión y cada cambio quedan registrados y auditados.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section id="preguntas" class="seccion">
+  <div class="container" style="max-width:820px;">
+    <h2 class="titulo titulo-linea text-center reveal">Preguntas frecuentes</h2>
+    <div class="accordion accordion-flush mt-4 reveal" id="faq">
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1">¿Quién puede ver mi historia clínica?</button></h2>
+        <div id="q1" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Solo el personal autorizado según su función. Por ejemplo, la recepción agenda tus citas pero no accede a tu historial médico, y cada cambio queda registrado.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">¿Cómo agendo una cita?</button></h2>
+        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Comunícate con la clínica y la recepción reservará un bloque libre con el médico que prefieras, en el día y la hora que te convengan.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">¿Puedo consultar mis citas en línea?</button></h2>
+        <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Con tu cuenta de paciente podrás ver tus próximas citas, revisar tu historial y descargar las recomendaciones post-operatorias.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container reveal">
+    <h2>Cuida tu salud vascular hoy</h2>
+    <p class="mb-4">Da el primer paso con una valoración especializada.</p>
+    <a href="#contacto" class="btn btn-cta btn-lg">Quiero una cita</a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="seccion">
+  <div class="container text-center">
+    <h2 class="titulo titulo-linea reveal">Contacto</h2>
+    <div class="row g-4 mt-3 justify-content-center reveal">
+      <div class="col-md-6 col-lg-3"><div class="contacto-item"><i class="bi bi-geo-alt"></i><span>Bucaramanga, Santander</span></div></div>
+      <div class="col-md-6 col-lg-3"><div class="contacto-item"><i class="bi bi-telephone"></i><span>(607) 000 0000</span></div></div>
+      <div class="col-md-6 col-lg-3"><div class="contacto-item"><i class="bi bi-envelope"></i><span>contacto@vitalvena.com</span></div></div>
+      <div class="col-md-6 col-lg-3"><div class="contacto-item"><i class="bi bi-clock"></i><span>Lun a vie, 8:00 a.m. – 6:00 p.m.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer text-center py-4">
+  <p class="mb-0">© 2026 VitalVena · Proyecto académico UTS · Programación Java</p>
+</footer>
+
+<a href="#contacto" class="btn btn-cta flotante"><i class="bi bi-calendar-check me-1"></i> Agenda tu cita</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/vitalvena.js}"></script>
+</body>
+</html>

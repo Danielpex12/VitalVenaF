@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta | VitalVena</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/vitalvena.css}">
+</head>
+<body class="bg-vv-light">
+<div th:replace="~{medico/fragmentos :: barra}"></div>
+
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+    <div>
+      <h2 class="titulo mb-1" th:text="${cita.pacienteNombre}">Paciente</h2>
+      <p class="text-muted mb-0">
+        Documento <span th:text="${cita.pacienteDocumento}">1001</span> ·
+        <span th:text="${cita.fecha}">2026-11-23</span> <span th:text="${cita.hora}">09:00</span> ·
+        <span class="badge text-bg-info" th:text="${cita.estadoEtiqueta}">Estado</span>
+      </p>
+    </div>
+    <a th:href="@{/medico/pacientes/{id}/historia(id=${cita.pacienteId})}" class="btn btn-outline-secondary btn-sm">
+      Ver historia completa
+    </a>
+  </div>
+
+  <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+  <div class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></div>
+
+  <div class="alert alert-warning" th:if="${cita.estado.name() == 'AGENDADA'}">
+    Esta cita aún no tiene triaje. Enfermería debe registrar el triaje para iniciar la consulta.
+  </div>
+
+  <div class="card card-vv p-3 mb-4" th:if="${cita.estado.name() == 'EN_TRIAJE'}">
+    <div class="d-flex justify-content-between align-items-center">
+      <span>El triaje está registrado y la cita está lista para iniciar.</span>
+      <form th:action="@{/medico/citas/{id}/iniciar(id=${cita.id})}" method="post" class="m-0">
+        <button type="submit" class="btn btn-vv">Iniciar consulta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Triaje -->
+  <div class="card card-vv mb-4">
+    <div class="card-header bg-white"><strong>Triaje registrado</strong></div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Fecha</th><th>Peso</th><th>Tensión</th><th>Motivo</th><th>Autor</th></tr></thead>
+        <tbody>
+          <tr th:each="t : ${triajes}">
+            <td th:text="${t.fecha}">Fecha</td>
+            <td th:text="${t.peso + ' kg'}">72 kg</td>
+            <td th:text="${t.sistolica + '/' + t.diastolica + ' mmHg'}">120/80</td>
+            <td th:text="${t.motivo}">—</td>
+            <td th:text="${t.autor}">Enfermería</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(triajes)}">
+            <td colspan="5" class="text-center text-muted py-3">Sin triaje registrado</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Historial del paciente -->
+  <div class="card card-vv mb-4">
+    <div class="card-header bg-white"><strong>Historial del paciente</strong></div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Autor</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${historial}">
+            <td th:text="${r.fecha}">Fecha</td>
+            <td th:text="${r.tipo}">Tipo</td>
+            <td th:text="${r.detalle}">Detalle</td>
+            <td th:text="${r.autor}">Autor</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(historial)}">
+            <td colspan="4" class="text-center text-muted py-3">Sin registros clínicos</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Sesiones del paciente -->
+  <div class="card card-vv mb-4">
+    <div class="card-header bg-white"><strong>Sesiones de tratamiento del paciente</strong></div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Fecha</th><th>Servicio</th><th>Número</th><th>Zona</th><th>Observaciones</th><th>Precio</th><th>Médico</th></tr></thead>
+        <tbody>
+          <tr th:each="s : ${sesionesHistorial}">
+            <td th:text="${s.fecha}">Fecha</td>
+            <td th:text="${s.servicio}">Escleroterapia</td>
+            <td th:text="${s.numero}">1</td>
+            <td th:text="${s.zona}">Pierna izquierda</td>
+            <td th:text="${s.observaciones}">—</td>
+            <td th:text="'$' + ${s.precio}">$150000.00</td>
+            <td th:text="${s.autor}">Médico</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(sesionesHistorial)}">
+            <td colspan="7" class="text-center text-muted py-3">Sin sesiones registradas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Preparación -->
+  <div class="card card-vv mb-4" th:if="${not #lists.isEmpty(notas)}">
+    <div class="card-header bg-white"><strong>Preparación en consultorio</strong></div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Fecha</th><th>Nota</th><th>Autor</th></tr></thead>
+        <tbody>
+          <tr th:each="n : ${notas}">
+            <td th:text="${n.fecha}">Fecha</td>
+            <td th:text="${n.texto}">Nota</td>
+            <td th:text="${n.autor}">Enfermería</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Diagnósticos CEAP -->
+  <div class="card card-vv mb-4">
+    <div class="card-header bg-white"><strong>Diagnósticos CEAP</strong></div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Fecha</th><th>CEAP</th><th>Observaciones</th><th>Autor</th><th>Adenda</th></tr></thead>
+        <tbody>
+          <tr th:each="d : ${diagnosticos}">
+            <td th:text="${d.fecha}">Fecha</td>
+            <td th:text="${d.resumen}">C3, Ep, As, Pr</td>
+            <td th:text="${d.observaciones}">—</td>
+            <td th:text="${d.autor}">Médico</td>
+            <td>
+              <details th:if="${enConsulta || cita.estado.name() == 'ATENDIDA'}">
+                <summary class="small">Agregar adenda</summary>
+                <form th:action="@{/medico/citas/{id}/adendas(id=${cita.id})}" method="post" class="mt-2">
+                  <input type="hidden" name="entidadTipo" value="DIAGNOSTICO">
+                  <input type="hidden" name="entidadId" th:value="${d.id}">
+                  <input class="form-control form-control-sm mb-1" name="motivo" placeholder="Motivo" required>
+                  <input class="form-control form-control-sm mb-1" name="texto" placeholder="Corrección o complemento" required>
+                  <button type="submit" class="btn btn-outline-secondary btn-sm">Guardar adenda</button>
+                </form>
+              </details>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(diagnosticos)}">
+            <td colspan="5" class="text-center text-muted py-3">Sin diagnósticos registrados</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-body" th:if="${enConsulta}">
+      <h6>Registrar diagnóstico</h6>
+      <form th:action="@{/medico/citas/{id}/diagnosticos(id=${cita.id})}" method="post" class="row g-2">
+        <div class="col-6 col-md-3">
+          <label class="form-label small">C</label>
+          <select class="form-select form-select-sm" name="ceapC" required>
+            <option th:each="c : ${ceapsC}" th:value="${c}" th:text="${c.etiqueta}">C0</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">E</label>
+          <select class="form-select form-select-sm" name="ceapE" required>
+            <option th:each="e : ${ceapsE}" th:value="${e}" th:text="${e.etiqueta}">Ec</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">A</label>
+          <select class="form-select form-select-sm" name="ceapA" required>
+            <option th:each="a : ${ceapsA}" th:value="${a}" th:text="${a.etiqueta}">As</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">P</label>
+          <select class="form-select form-select-sm" name="ceapP" required>
+            <option th:each="p : ${ceapsP}" th:value="${p}" th:text="${p.etiqueta}">Pr</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label small" for="observaciones">Observaciones / apuntes de la consulta</label>
+          <textarea class="form-control form-control-sm" id="observaciones" name="observaciones" rows="2"
+                    placeholder="Hallazgos, indicaciones o comentarios importantes"></textarea>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-vv btn-sm">Guardar diagnóstico</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sesiones de tratamiento -->
+  <div class="card card-vv mb-4">
+    <div class="card-header bg-white"><strong>Sesiones de tratamiento</strong></div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>#</th><th>Servicio</th><th>Zona</th><th>Observaciones</th><th>Precio registrado</th><th>Médico</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr th:each="s : ${sesiones}">
+            <td th:text="${s.numero}">1</td>
+            <td th:text="${s.servicio}">Escleroterapia</td>
+            <td th:text="${s.zona}">Pierna izquierda</td>
+            <td th:text="${s.observaciones}">—</td>
+            <td th:text="'$' + ${s.precio}">$150000.00</td>
+            <td th:text="${s.autor}">Médico</td>
+            <td th:text="${s.fecha}">Fecha</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(sesiones)}">
+            <td colspan="7" class="text-center text-muted py-3">Sin sesiones registradas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-body" th:if="${enConsulta}">
+      <h6>Registrar sesión</h6>
+      <form th:action="@{/medico/citas/{id}/sesiones(id=${cita.id})}" method="post" class="row g-2">
+        <div class="col-12 col-md-4">
+          <label class="form-label small" for="servicioId">Servicio</label>
+          <select class="form-select form-select-sm" id="servicioId" name="servicioId" required>
+            <option value="" disabled selected>Servicio activo</option>
+            <option th:each="s : ${serviciosActivos}" th:value="${s.id}"
+                    th:text="${s.nombre} + ' · $' + ${s.precio}">Escleroterapia</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label small" for="zona">Zona de tratamiento</label>
+          <input type="text" class="form-control form-control-sm" id="zona" name="zona" required>
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label small" for="observacionesSesion">Observaciones</label>
+          <textarea class="form-control form-control-sm" id="observacionesSesion" name="observaciones" rows="2"></textarea>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-vv btn-sm">Registrar sesión</button>
+        </div>
+      </form>
+      <p class="small text-muted mb-0 mt-2">Las sesiones no se editan ni se eliminan.</p>
+    </div>
+  </div>
+
+  <!-- Adjuntos -->
+  <div class="card card-vv mb-4">
+    <div class="card-header bg-white"><strong>Adjuntos (Eco-Doppler)</strong></div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Fecha</th><th>Archivo</th><th>Tamaño</th><th>Autor</th></tr></thead>
+        <tbody>
+          <tr th:each="a : ${adjuntos}">
+            <td th:text="${a.fecha}">Fecha</td>
+            <td th:text="${a.nombreOriginal}">archivo.pdf</td>
+            <td th:text="${a.tamano + ' bytes'}">0 bytes</td>
+            <td th:text="${a.autor}">Médico</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(adjuntos)}">
+            <td colspan="4" class="text-center text-muted py-3">Sin adjuntos</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-body" th:if="${enConsulta}">
+      <form th:action="@{/medico/citas/{id}/adjuntos(id=${cita.id})}" method="post" enctype="multipart/form-data">
+        <label class="form-label small" for="archivo">Adjuntar reporte</label>
+        <div class="input-group">
+          <input type="file" class="form-control" id="archivo" name="archivo" required>
+          <button type="submit" class="btn btn-vv">Adjuntar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Adendas -->
+  <div class="card card-vv mb-4" th:if="${not #lists.isEmpty(adendas)}">
+    <div class="card-header bg-white"><strong>Adendas</strong></div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Fecha</th><th>Sobre</th><th>Motivo</th><th>Texto</th><th>Autor</th></tr></thead>
+        <tbody>
+          <tr th:each="a : ${adendas}">
+            <td th:text="${a.fecha}">Fecha</td>
+            <td th:text="${a.entidadTipo + ' #' + a.entidadId}">DIAGNOSTICO #1</td>
+            <td th:text="${a.motivo}">Motivo</td>
+            <td th:text="${a.texto}">Texto</td>
+            <td th:text="${a.autor}">Médico</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <form th:if="${enConsulta}" th:action="@{/medico/citas/{id}/finalizar(id=${cita.id})}" method="post"
+        onsubmit="return confirm('¿Finalizar la consulta? La cita quedará Atendida.');">
+    <button type="submit" class="btn btn-vv">Finalizar consulta</button>
+  </form>
+</div>
+</body>
+</html>
